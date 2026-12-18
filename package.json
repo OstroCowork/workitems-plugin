@@ -1,0 +1,150 @@
+{
+  "name": "workitems-plugin",
+  "displayName": "Work Items Board (Local Jira-Style)",
+  "version": "1.0.0",
+  "type": "plugins",
+  "category": "productivity",
+  "publisherTier": "official_optional",
+  "removable": true,
+  "audience": "agent_callable",
+  "trustStatus": "verified_official",
+  "description": "Local Jira-style issue tracker (Bug, Story, Task, Epic, Sub-task) with Board & List popup UI, teammate assignments, workflow transitions, comments, optimistic locking, and optional one-way Push to Jira.",
+  "main": "extension.js",
+  "ui": "ui.js",
+  "migrations": "migrations/",
+  "discovery": {
+    "aliases": [
+      "workitems",
+      "work items",
+      "local jira",
+      "board",
+      "backlog",
+      "wi"
+    ],
+    "provides": [
+      "issue-tracker"
+    ],
+    "triggers": {
+      "verbs": [
+        "create",
+        "file",
+        "raise",
+        "update",
+        "assign",
+        "move",
+        "transition",
+        "comment",
+        "close",
+        "open"
+      ],
+      "nouns": [
+        "workitem",
+        "work item",
+        "ticket",
+        "bug",
+        "story",
+        "task",
+        "epic",
+        "backlog",
+        "issue"
+      ]
+    }
+  },
+  "capabilities": {
+    "capability": "issue-tracker",
+    "interfaceVersion": "1",
+    "mappings": [
+      { "neutralTool": "tracker_create", "providerTool": "wi_create", "risk": "write" },
+      { "neutralTool": "tracker_update", "providerTool": "wi_update", "risk": "write" },
+      { "neutralTool": "tracker_assign", "providerTool": "wi_assign", "risk": "write" },
+      { "neutralTool": "tracker_comment", "providerTool": "wi_comment", "risk": "write" },
+      { "neutralTool": "tracker_transition", "providerTool": "wi_transition", "risk": "write" },
+      { "neutralTool": "tracker_search", "providerTool": "wi_search", "risk": "read" },
+      { "neutralTool": "tracker_get", "providerTool": "wi_get", "risk": "read" }
+    ]
+  },
+  "contributes": {
+    "tray": true,
+    "trayCapable": true,
+    "rightSection": false,
+    "pipelines": [
+      "team.message.exchange",
+      "tool.exchange",
+      "context.assemble"
+    ],
+    "views": [
+      {
+        "id": "workitems.tray",
+        "slot": "chat.topbar.pill",
+        "title": "Work Items"
+      },
+      {
+        "id": "workitems.page",
+        "slot": "app.modal",
+        "title": "Work Items Board"
+      }
+    ],
+    "commands": [
+      "workitems.list",
+      "workitems.get",
+      "workitems.create",
+      "workitems.update",
+      "workitems.assign",
+      "workitems.transition",
+      "workitems.comment",
+      "workitems.openKey",
+      "workitems.getMeta"
+    ]
+  },
+  "settingsSchema": {
+    "keyPrefix": {
+      "type": "string",
+      "label": "Work Item Key Prefix",
+      "default": "WI",
+      "scope": "global"
+    },
+    "issueTypesCsv": {
+      "type": "string",
+      "label": "Issue Types (CSV)",
+      "default": "Bug,Story,Task,Epic,Sub-task",
+      "scope": "global"
+    },
+    "statusesCsv": {
+      "type": "string",
+      "label": "Workflow Columns (CSV)",
+      "default": "Backlog,In Progress,In Review,Done",
+      "scope": "global"
+    },
+    "prioritiesCsv": {
+      "type": "string",
+      "label": "Priorities (CSV)",
+      "default": "Low,Medium,High,Critical",
+      "scope": "global"
+    }
+  },
+  "schemaVersion": "1.0",
+  "permissions": [
+    "db.plugin_table",
+    "llm.pipeline",
+    "ui.topbar",
+    "agent.tools"
+  ],
+  "publisher": {
+    "id": "ostro-official",
+    "name": "OstroCowork Official"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/workitems-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/workitems-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/workitems-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/workitems-plugin"
+  }
+}
